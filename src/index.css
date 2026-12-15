@@ -1,0 +1,81 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f1f5f9;
+  color: #1e293b;
+  font-family: Arial, sans-serif;
+}
+
+.header {
+  padding: 22px;
+  background: #2563eb;
+  color: white;
+  text-align: center;
+}
+
+.header h1 {
+  margin: 0 0 8px;
+}
+
+.header p {
+  margin: 0;
+}
+
+.page {
+  max-width: 760px;
+  min-height: 65vh;
+  margin: 25px auto;
+  padding: 0 16px;
+}
+
+.feed {
+  margin-top: 18px;
+}
+
+.post-card {
+  margin: 14px 0;
+  padding: 18px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px #0001;
+}
+
+.post-meta,
+.post-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.post-meta span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+button {
+  padding: 10px 15px;
+  background: #2563eb;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+button:focus-visible {
+  outline: 2px solid #1e293b;
+  outline-offset: 2px;
+}
+
+.footer {
+  padding: 20px;
+  background: #e2e8f0;
+  text-align: center;
+}
