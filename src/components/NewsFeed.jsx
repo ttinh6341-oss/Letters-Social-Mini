@@ -1,22 +1,22 @@
-import { useEffect } from 'react'
+import { useRef, useState } from 'react'
 import PostCard from './PostCard.jsx'
 
-function NewsFeed({ posts, onLike }) {
-  console.log('Render NewsFeed')
+const me = { name: 'Bạn', avatar: 'https://i.pravatar.cc/96?img=5' }
 
-  useEffect(() => {
-    console.log('NewsFeed: effect setup')
-    return () => console.log('NewsFeed: effect cleanup')
-  }, [])
-
-  return (
-    <section className="feed">
-      <h2>Bảng tin ({posts.length} bài viết)</h2>
-      {posts.map((post) => (
-        <PostCard key={post.id} post={post} onLike={onLike} />
-      ))}
-    </section>
-  )
+function NewsFeed({ posts, totalPosts, showFeed, onToggleFeed, filter, onFilterChange, following, onFollow, onLike, onComment, onCreatePost }) {
+  const [content, setContent] = useState('')
+  const [image, setImage] = useState('')
+  const fileRef = useRef(null)
+  function publish() {
+    if (!content.trim() && !image) return
+    onCreatePost(content.trim(), image)
+    setContent(''); setImage('')
+    if (fileRef.current) fileRef.current.value = ''
+  }
+  return <>
+    <section className="surface composer"><h2>Đăng bài viết mới</h2><div className="composer-row"><img className="avatar avatar-lg" src={me.avatar} alt="Ảnh đại diện của bạn"/><textarea aria-label="Nội dung bài viết" placeholder="Bạn đang nghĩ gì thế? Chia sẻ không khí Tết nào... ✨🧧" value={content} onChange={(event) => setContent(event.target.value)} onKeyDown={(event) => { if (event.ctrlKey && event.key === 'Enter') publish() }}/></div>{image && <div className="image-preview"><img src={image} alt="Ảnh đính kèm"/><button type="button" className="remove-image" onClick={() => { setImage(''); if (fileRef.current) fileRef.current.value = '' }}>×</button></div>}<div className="composer-actions"><div className="quick-actions"><button className="button button-outline" type="button" onClick={() => fileRef.current?.click()}>▧ <span>Thêm ảnh</span></button><input ref={fileRef} className="file-input" type="file" accept="image/*" onChange={(event) => { const file = event.target.files?.[0]; if (file) { const reader = new FileReader(); reader.onload = () => setImage(reader.result); reader.readAsDataURL(file) } }}/><button className="button button-outline" type="button" onClick={() => setContent((v) => `${v}${v ? ' ' : ''}🌸 🧧 ✨`)}>☺ <span>Cảm xúc</span></button></div><button className="button" type="button" onClick={publish}>Đăng bài</button></div></section>
+    <div className="feed-heading"><h2>Bảng tin <span>({totalPosts} bài viết)</span></h2><button className="button button-outline hide-feed" onClick={onToggleFeed}>{showFeed ? 'Ẩn bảng tin' : 'Hiện bảng tin'}</button><label className="filter-wrap"><span>⌄</span><select aria-label="Lọc bảng tin" value={filter} onChange={(event) => onFilterChange(event.target.value)}><option value="all">Các bộ lọc · Tất cả</option><option value="following">Đang theo dõi</option><option value="popular">Nhiều lượt thích nhất</option></select></label></div>
+    {showFeed && <section className="feed" aria-label="Bài viết mới nhất">{posts.length ? posts.map((post) => <PostCard key={post.id} post={post} following={following} onFollow={onFollow} onLike={onLike} onComment={onComment}/>) : <div className="surface empty-state">Chưa có bài viết phù hợp. Thử đổi từ khóa hoặc bộ lọc nhé.</div>}</section>}
+  </>
 }
-
 export default NewsFeed

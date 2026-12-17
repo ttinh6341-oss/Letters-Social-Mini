@@ -1,7 +1,7 @@
 export const initialPosts = [
-  { id: 1, author: 'Nguyễn Minh Anh', time: '08:30', content: 'Hôm nay bắt đầu học React!', likes: 4 },
-  { id: 2, author: 'Trần Quốc Bảo', time: '09:15', content: 'Mình vừa tạo Component đầu tiên.', likes: 7 },
-  { id: 3, author: 'Lê Hoài Nam', time: '10:00', content: 'Props giúp tái sử dụng giao diện.', likes: 2 },
-  { id: 4, author: 'Phạm Thu Hà', time: '11:20', content: 'State thay đổi, giao diện cập nhật.', likes: 9 },
-  { id: 5, author: 'Võ Gia Huy', time: '13:45', content: 'Cùng xây dựng Letters Social Mini!', likes: 3 },
+  { id: 1, author: 'Nguyễn Minh Anh', avatar: 'https://i.pravatar.cc/96?img=32', time: '08:30', content: 'Hôm nay bắt đầu học React! 🧧 Chúc cả lớp năm mới code mượt nhé! #React #NamMoi', tags: ['#React', '#NamMoi'], likes: 5, isLiked: false, followers: 4, comments: [{ id: 11, name: 'Lê Văn Huy', avatar: 'https://i.pravatar.cc/96?img=12', content: 'Chúc mừng năm mới! Học React vui nhé! 🎉' }, { id: 12, name: 'Phạm Thị Lan', avatar: 'https://i.pravatar.cc/96?img=47', content: 'React xịn lắm, cố lên bạn!' }] },
+  { id: 2, author: 'Trần Quốc Bảo', avatar: 'https://i.pravatar.cc/96?img=13', time: '09:15', content: 'Mình vừa tạo Component đầu tiên. Chúc cả nhà Tết vui vẻ! 🌸 #Component #Tet2026', tags: ['#Component', '#Tet2026'], likes: 8, isLiked: true, followers: 6, comments: [{ id: 21, name: 'Nguyễn Minh Anh', avatar: 'https://i.pravatar.cc/96?img=32', content: 'Xịn quá bạn ơi!' }] },
+  { id: 3, author: 'Lê Hoài Nam', avatar: 'https://i.pravatar.cc/96?img=11', time: '10:00', content: 'Props giúp tái sử dụng giao diện dễ dàng hơn. Năm mới cùng học thêm điều hay nhé! #React', tags: ['#React'], likes: 2, isLiked: false, followers: 3, comments: [] },
+  { id: 4, author: 'Phạm Thu Hà', avatar: 'https://i.pravatar.cc/96?img=44', time: '11:20', content: 'State thay đổi, giao diện cập nhật thật kỳ diệu ✨ Chúc mọi người năm mới bình an! #NamMoi #Component', tags: ['#NamMoi', '#Component'], likes: 9, isLiked: false, followers: 8, comments: [{ id: 41, name: 'Trần Quốc Bảo', avatar: 'https://i.pravatar.cc/96?img=13', content: 'Chúc mừng năm mới Hà nha!' }] },
+  { id: 5, author: 'Võ Gia Huy', avatar: 'https://i.pravatar.cc/96?img=14', time: '13:45', content: 'Cùng xây dựng Letters Social Mini thật xinh để đón Tết nào! 🧧 #Tet2026 #React', tags: ['#Tet2026', '#React'], likes: 3, isLiked: false, followers: 5, comments: [] },
 ]

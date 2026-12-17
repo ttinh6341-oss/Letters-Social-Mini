@@ -1,10 +1,4 @@
-function Header() {
-  return (
-    <header className="header">
-      <h1>Letters Social Mini</h1>
-      <p>Bảng tin lớp Ứng dụng Web</p>
-    </header>
-  )
+function Header({ query, onQueryChange, onSearch }) {
+  return <header className="hero-banner"><div className="hero-decor decor-left">✿ 🏮 ✷</div><div className="hero-copy"><div className="eyebrow">✦ TẾT BÍNH NGỌ 2026 ✦</div><h1>Letters Social Mini</h1><p>Bảng tin lớp Ứng dụng Web <span>🧧</span> Chúc Mừng Năm Mới!</p></div><form className="search-box" onSubmit={(event) => { event.preventDefault(); onSearch() }}><span aria-hidden="true">⌕</span><input aria-label="Tìm kiếm bài viết, bạn bè" placeholder="Tìm kiếm bài viết, bạn bè..." value={query} onChange={(event) => onQueryChange(event.target.value)} />{query && <button className="search-clear" type="button" aria-label="Xóa từ khóa" onClick={() => onQueryChange('')}>×</button>}<button className="button" type="submit">Tìm kiếm</button></form><div className="hero-decor decor-right">✷ 🌸 🏮</div><div className="hero-cloud">☁</div></header>
 }
-
 export default Header
