@@ -1,0 +1,47 @@
+.composer-toggle-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+.feed-options {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: -4px 0 14px;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.feed-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.feed-options input {
+  accent-color: #c81e1e;
+}
+
+.feed-options .clear-topic {
+  margin: 0;
+  font-size: 13px;
+}
+
+.expand-post {
+  margin: -8px 0 10px;
+  padding-left: 0;
+  color: #9f1d24;
+}
+
+.expand-post:hover {
+  color: #c81e1e;
+}
+
+@media (max-width: 540px) {
+  .feed-options {
+    gap: 8px;
+  }
+}
