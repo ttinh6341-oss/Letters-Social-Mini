@@ -19,15 +19,21 @@ function NewsFeed({
   onLikedOnlyChange,
   onClearFilters,
   hasActiveFilters,
+  loading,
+  error,
+  sending,
+  sendError,
 }) {
   const [showForm, setShowForm] = useState(false)
   const [content, setContent] = useState('')
   const [image, setImage] = useState('')
   const fileRef = useRef(null)
 
-  function publish() {
+  async function publish() {
+    if (sending) return
     if (!content.trim() && !image) return
-    onCreatePost(content.trim(), image)
+    const wasAdded = await onCreatePost(content.trim(), image)
+    if (!wasAdded) return
     setContent('')
     setImage('')
     if (fileRef.current) fileRef.current.value = ''
@@ -77,9 +83,15 @@ function NewsFeed({
           />
           <button className="button button-outline" type="button" onClick={() => setContent((value) => `${value}${value ? ' ' : ''}🌸 🧧 ✨`)}>☺ <span>Cảm xúc</span></button>
         </div>
-        <button className="button" type="button" onClick={publish}>Đăng bài</button>
+        <button className="button" type="button" onClick={publish} disabled={sending}>
+          {sending ? 'Đang gửi...' : 'Đăng bài'}
+        </button>
       </div>
     </section>}
+    {sending && <p role="status">Đang gửi bài viết...</p>}
+    {sendError && <p role="alert">{sendError}</p>}
+    {loading && <p role="status">Đang tải bài viết từ API...</p>}
+    {error && <p role="alert">{error}. Đang dùng dữ liệu đã có.</p>}
     <div className="feed-heading">
       <h2>Bảng tin <span>({totalPosts} bài viết)</span></h2>
       <button className="button button-outline hide-feed" type="button" onClick={onToggleFeed}>
