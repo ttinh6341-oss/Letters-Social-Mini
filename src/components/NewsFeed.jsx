@@ -23,6 +23,7 @@ function NewsFeed({
   error,
   sending,
   sendError,
+  attachedLocation,
 }) {
   const [showForm, setShowForm] = useState(false)
   const [content, setContent] = useState('')
@@ -47,6 +48,11 @@ function NewsFeed({
     </div>
     {showForm && <section className="surface composer">
       <h2>Đăng bài viết mới</h2>
+      {attachedLocation && (
+        <p className="composer-location">
+          📍 Vị trí sẽ được đính kèm: {attachedLocation.lat.toFixed(5)}, {attachedLocation.lng.toFixed(5)}
+        </p>
+      )}
       <div className="composer-row">
         <img className="avatar avatar-lg" src={me.avatar} alt="Ảnh đại diện của bạn"/>
         <textarea

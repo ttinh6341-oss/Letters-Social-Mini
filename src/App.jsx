@@ -1,7 +1,14 @@
 import { useEffect, useMemo, useState } from 'react'
+import { Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import Header from './components/Header.jsx'
-import NewsFeed from './components/NewsFeed.jsx'
+import Navigation from './components/Navigation.jsx'
 import Footer from './components/Footer.jsx'
+import HomePage from './pages/HomePage.jsx'
+import CreatePostPage from './pages/CreatePostPage.jsx'
+import MapPage from './pages/MapPage.jsx'
+import ProfilePage from './pages/ProfilePage.jsx'
+import AboutPage from './pages/AboutPage.jsx'
+import HelpPage from './pages/HelpPage.jsx'
 import { initialPosts } from './data/posts.js'
 import { getPosts, sendPost } from './services/postService.js'
 
@@ -14,8 +21,14 @@ const TOPICS = ['#React', '#NamMoi', '#Component', '#Tet2026']
 const currentUser = { name: 'Bạn', avatar: 'https://i.pravatar.cc/96?img=5' }
 
 function App() {
+  const navigate = useNavigate()
+  const location = useLocation()
   const [posts, setPosts] = useState(() => {
-    try { return JSON.parse(localStorage.getItem('letters-social-posts')) || initialPosts }
+    try {
+      const savedPosts = JSON.parse(localStorage.getItem('letters-social-posts'))
+      return (Array.isArray(savedPosts) ? savedPosts : initialPosts)
+        .filter((post) => !(typeof post.id === 'string' && post.id.startsWith('local-')))
+    }
     catch { return initialPosts }
   })
   const [following, setFollowing] = useState(() => {
@@ -31,8 +44,13 @@ function App() {
   const [error, setError] = useState('')
   const [sending, setSending] = useState(false)
   const [sendError, setSendError] = useState('')
+  const [selectedLocation, setSelectedLocation] = useState(null)
+  const [attachedLocation, setAttachedLocation] = useState(null)
 
-  useEffect(() => { localStorage.setItem('letters-social-posts', JSON.stringify(posts)) }, [posts])
+  useEffect(() => {
+    const savedPosts = posts.filter((post) => !(typeof post.id === 'string' && post.id.startsWith('local-')))
+    localStorage.setItem('letters-social-posts', JSON.stringify(savedPosts))
+  }, [posts])
   useEffect(() => { localStorage.setItem('letters-social-following', JSON.stringify(following)) }, [following])
   useEffect(() => { document.title = `Letters Social - ${posts.length} bài viết` }, [posts.length])
 
@@ -83,7 +101,10 @@ function App() {
         isLiked: false,
         comments: [],
         followers: 0,
+        location: attachedLocation,
       }, ...old])
+      setAttachedLocation(null)
+      navigate('/')
       return true
     } catch (err) {
       setSendError(err.message)
@@ -107,16 +128,30 @@ function App() {
     setLikedOnly(false)
   }
 
+  function handleLocationChange(location) {
+    setSelectedLocation(location)
+    setAttachedLocation(null)
+  }
+
   return <>
     <Header query={query} onQueryChange={setQuery} onSearch={() => {}} />
+    <Navigation />
     <main className="page-shell">
       <div className="main-column">
-        <NewsFeed posts={visiblePosts} totalPosts={posts.length} showFeed={showFeed} onToggleFeed={() => setShowFeed((v) => !v)} filter={filter} onFilterChange={setFilter} following={following} onFollow={toggleFollow} onLike={handleLike} onComment={addComment} onCreatePost={addPost} likedOnly={likedOnly} onLikedOnlyChange={setLikedOnly} onClearFilters={clearFilters} hasActiveFilters={Boolean(query || topic || likedOnly || filter !== 'all')} loading={loading} error={error} sending={sending} sendError={sendError} />
+        <Routes>
+          <Route path="/" element={<HomePage posts={visiblePosts} totalPosts={posts.length} showFeed={showFeed} onToggleFeed={() => setShowFeed((value) => !value)} filter={filter} onFilterChange={setFilter} following={following} onFollow={toggleFollow} onLike={handleLike} onComment={addComment} onCreatePost={addPost} likedOnly={likedOnly} onLikedOnlyChange={setLikedOnly} onClearFilters={clearFilters} hasActiveFilters={Boolean(query || topic || likedOnly || filter !== 'all')} loading={loading} error={error} sending={sending} sendError={sendError} attachedLocation={attachedLocation} />} />
+          <Route path="/create" element={<CreatePostPage onAddPost={addPost} sending={sending} sendError={sendError} attachedLocation={attachedLocation} />} />
+          <Route path="/map" element={<MapPage selectedLocation={selectedLocation} attachedLocation={attachedLocation} onChooseLocation={handleLocationChange} onAttachLocation={setAttachedLocation} />} />
+          <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/help" element={<HelpPage />} />
+          <Route path="*" element={<section className="surface route-state"><h2>Không tìm thấy trang</h2><p>Đường dẫn này không tồn tại. Quay lại Trang chủ để tiếp tục.</p></section>} />
+        </Routes>
       </div>
-      <aside className="sidebar">
+      {location.pathname === '/' && <aside className="sidebar">
         <section className="surface sidebar-card"><h2>Gợi ý theo dõi</h2>{PEOPLE.map((person) => <div className="suggestion" key={person.name}><img className="avatar" src={person.avatar} alt=""/><div className="suggestion-info"><strong>{person.name}</strong><span>{person.note}</span></div><button className={`button small ${following.includes(person.name) ? 'button-outline' : ''}`} onClick={() => toggleFollow(person.name)}>{following.includes(person.name) ? 'Đang theo dõi' : 'Theo dõi'}</button></div>)}</section>
         <section className="surface sidebar-card"><h2>Xu hướng Tết / Chủ đề</h2><div className="topics">{TOPICS.map((tag) => <button key={tag} className={`topic-pill ${topic === tag ? 'active' : ''}`} onClick={() => setTopic(topic === tag ? '' : tag)}>{tag}</button>)}</div>{topic && <button className="clear-topic" onClick={() => setTopic('')}>Xóa chủ đề ×</button>}</section>
-      </aside>
+      </aside>}
     </main>
     <Footer />
   </>
